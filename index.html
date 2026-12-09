@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Список покупок</title></head>
+<body>
+  <main>
+    <h1>Список покупок</h1>
+    <form id="form"><label for="item">Покупка</label> <input id="item" required> <button>Добавить</button></form>
+    <ul id="list"></ul>
+  </main>
+  <script>
+    const form = document.querySelector('#form');
+    const input = document.querySelector('#item');
+    const list = document.querySelector('#list');
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const value = input.value.trim();
+      if (!value) return;
+      const item = document.createElement('li');
+      const text = document.createElement('span');
+      const remove = document.createElement('button');
+      text.textContent = value;
+      remove.textContent = 'Удалить';
+      remove.setAttribute('aria-label', 'Удалить ' + value);
+      remove.addEventListener('click', () => item.remove());
+      item.append(text, ' ', remove);
+      list.append(item);
+      input.value = '';
+      input.focus();
+    });
+  </script>
+</body>
+</html>
